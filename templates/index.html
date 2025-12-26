@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Checkmate - AI Face Generator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; text-align: center; padding-top: 50px; }
+        .face-container { 
+            margin: 20px auto; 
+            width: 256px; 
+            height: 256px; 
+            border: 5px solid #343a40; 
+            border-radius: 10px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        img { width: 100%; height: 100%; border-radius: 5px; display: none; }
+        .loader { display: none; font-weight: bold; color: #6c757d; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="display-4">🧙‍♂️ AI Face Generator / Face Generation using GAN's</h1>
+        <p class="lead">Project by Team Checkmate | Deep learning Participents</p>
+        
+        <div class="face-container">
+            <span class="loader">Generating...</span>
+            <img id="generatedFace" src="" alt="AI Face">
+        </div>
+
+        <button class="btn btn-dark btn-lg" onclick="generateFace()">Generate New Face</button>
+    </div>
+
+    <script>
+        async function generateFace() {
+            // Show loader, hide old image
+            document.querySelector('.loader').style.display = 'block';
+            document.querySelector('img').style.display = 'none';
+
+            // Call Python Backend
+            const response = await fetch('/generate', { method: 'POST' });
+            const data = await response.json();
+
+            // Update Image Source
+            const imgTag = document.getElementById('generatedFace');
+            imgTag.src = "data:image/png;base64," + data.image;
+            
+            // Show image, hide loader
+            imgTag.onload = () => {
+                document.querySelector('.loader').style.display = 'none';
+                imgTag.style.display = 'block';
+            };
+        }
+    </script>
+    <p> Team Members
+    <br>1. DL_CEC_38 Bohari Iliyas Abbasali
+    <br>2. DL_CEC_30 Arunima Pathak
+    <br>3. DL_CEC_49 Anurag sharma
+    <br>4. DL_CEC_59 Jyoti yadav
+    <br>5. DL_CEC_DL_CEC_82 OM BANDA
+    </p>
+</body>
+</html>
